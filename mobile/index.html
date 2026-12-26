@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#0a0a0b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Banner">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
 <title>Display Banner</title>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -17,6 +24,14 @@
 
     <label>Theme</label>
     <div id="themeGrid" class="theme-grid"></div>
+
+    <label for="speed">Speed</label>
+    <select id="speed">
+      <option value="70">Slow</option>
+      <option value="140" selected>Normal</option>
+      <option value="220">Fast</option>
+      <option value="320">Very fast</option>
+    </select>
 
     <button id="showBtn" type="button" class="show-btn">Show</button>
     <p class="hint">Tap the banner, or press back, to return here.</p>

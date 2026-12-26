@@ -12,10 +12,10 @@ const BANNER_THEMES = [
 ];
 
 const STORAGE_KEY = 'display-banner-mobile';
-const PX_PER_SECOND = 140; // constant scroll speed, independent of message length
 
 const textEl = document.getElementById('text');
 const themeGrid = document.getElementById('themeGrid');
+const speedEl = document.getElementById('speed');
 const showBtn = document.getElementById('showBtn');
 const closeBtn = document.getElementById('closeBtn');
 const editor = document.getElementById('editor');
@@ -23,7 +23,7 @@ const display = document.getElementById('display');
 const bannerText = document.getElementById('bannerText');
 const wrap = display.querySelector('.banner-text-wrap');
 
-let state = { text: 'Your message here', themeId: 'linear' };
+let state = { text: 'Your message here', themeId: 'linear', speed: 140 };
 let animation = null;
 
 function loadState() {
@@ -70,7 +70,8 @@ function runMarquee() {
   const wrapWidth = wrap.clientWidth;
   const textWidth = bannerText.offsetWidth || 200;
   const distance = wrapWidth + textWidth;
-  const duration = (distance / PX_PER_SECOND) * 1000;
+  const pxPerSecond = Number(state.speed) || 140;
+  const duration = (distance / pxPerSecond) * 1000;
   animation = bannerText.animate(
     [
       { transform: `translate(${wrapWidth}px, -50%)` },
@@ -108,8 +109,14 @@ function closeDisplay() {
   }
 }
 
+speedEl.addEventListener('change', () => {
+  state.speed = Number(speedEl.value);
+  saveState();
+});
+
 showBtn.addEventListener('click', () => {
   state.text = textEl.value;
+  state.speed = Number(speedEl.value);
   saveState();
   openDisplay();
 });
@@ -141,5 +148,12 @@ window.addEventListener('orientationchange', () => {
 (function init() {
   loadState();
   textEl.value = state.text;
+  speedEl.value = String(state.speed);
   renderThemeGrid();
 })();
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
