@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0a0a0b">
+<title>Display Banner</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main id="editor">
+    <h1>Display Banner</h1>
+
+    <label for="text">Message</label>
+    <textarea id="text" rows="3" maxlength="200" placeholder="Your message here"></textarea>
+
+    <label>Theme</label>
+    <div id="themeGrid" class="theme-grid"></div>
+
+    <button id="showBtn" type="button" class="show-btn">Show</button>
+    <p class="hint">Tap the banner, or press back, to return here.</p>
+  </main>
+
+  <div id="display" class="banner-stage" aria-hidden="true">
+    <div class="banner-text-wrap"><div id="bannerText" class="banner-text"></div></div>
+    <button id="closeBtn" type="button" aria-label="Close">&#x2715;</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

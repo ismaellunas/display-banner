@@ -45,3 +45,7 @@ Output is written to `dist/`.
 - [Electron](https://www.electronjs.org/)
 - [electron-builder](https://www.electron.build/)
 - [Fontsource Inter](https://fontsource.org/fonts/inter)
+
+## Mobile companion
+
+[`mobile/`](mobile) is a minimalist, dependency-free web version for phones: message + theme, then full-screen marquee. See [`mobile/README.md`](mobile/README.md) for Vercel deployment steps.
