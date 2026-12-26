@@ -1,0 +1,21 @@
+{
+  "name": "display-banner",
+  "version": "1.0.0",
+  "description": "Configurable text banner with image/GIF/video background, shown in a resizable, chrome-hideable window for split-screen setups.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac"
+  },
+  "author": "",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.0"
+  }
+}

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Banner Display</title>
+<link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/banner.css">
+<link rel="stylesheet" href="display.css">
+</head>
+<body>
+  <div id="hoverZone"></div>
+  <div class="app-root">
+    <div id="titlebarWrap" class="titlebar-wrap">
+      <div class="titlebar">
+        <div class="titlebar-label">Banner Display &mdash; drag to move</div>
+        <div class="titlebar-buttons">
+          <button id="btnHideBar" title="Hide this bar (hover the top edge to bring it back, or use the control panel)">Hide Bar</button>
+          <button id="btnMinimize" title="Minimize">&#x2013;</button>
+          <button id="btnMaximize" title="Maximize / Restore">&#x25A2;</button>
+          <button id="btnClose" title="Close">&#x2715;</button>
+        </div>
+      </div>
+    </div>
+    <div id="stage" class="banner-stage">
+      <div class="banner-bg"></div>
+      <div class="banner-dim"></div>
+      <div class="banner-text-wrap"><div class="banner-text"></div></div>
+    </div>
+  </div>
+
+  <script src="shared/banner-render.js"></script>
+  <script src="display.js"></script>
+</body>
+</html>
